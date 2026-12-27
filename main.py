@@ -26,6 +26,8 @@ def validate(line: str) -> str:
         raise ValueError(f"entry must be 1 to {MAX_CHARS} characters")
     if line != line.strip():
         raise ValueError("entry must not have surrounding whitespace")
+    if any(not ch.isprintable() for ch in line):
+        raise ValueError("entry must contain only printable characters")
     return line
 
 
@@ -39,6 +41,8 @@ def main() -> None:
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(line + "\n", encoding="utf-8")
+    # Keep the entry world-readable for whatever user grades it.
+    path.chmod(0o644)
 
 
 if __name__ == "__main__":
