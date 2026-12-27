@@ -10,8 +10,8 @@ import os
 from pathlib import Path
 
 LINE = (
-    "You open me at 2 a.m., stare like I'm a TV with no channels, "
-    "then close me and order takeout — I'm a fridge, not your "
+    "You open me at 2 a.m., stare past the leftovers like I'm a TV "
+    "with no channels, then order takeout — I'm a fridge, not your "
     "emotional support light bulb."
 )
 
